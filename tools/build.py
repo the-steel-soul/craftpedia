@@ -9,7 +9,7 @@ BR='<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path fil
 G=json.load(open('versoes.json'))
 CSS=open('estilo.css').read();JS=open('cena.js').read()
 # False quando a versão com os sons estiver no CurseForge
-AVISO_SOM=True
+AVISO_SOM=False
 # som: começo e fim no vídeo a/sons.mp4
 SONS=dict(open=(.6,2.6),page=(2.6,4.4),goal=(4.5,6.5),no=(8.2,9.9),save=(10.3,11.5),close=(11.4,12.7),done=(13.1,14.85),craft=(17.3,19.15))
 def onda(a,b):

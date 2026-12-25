@@ -16,18 +16,15 @@ mostra('diamond');centro('diamond');
 const roteiro=[['diamond','w'],['diamond','i'],['lib','i'],['sprout','i'],['cow','i'],['comp','w'],['moss','w']].filter(x=>innerWidth>560||x[0]!=='cow');let n=0;
 if(!calmo){const t=setInterval(()=>{if(mexeu)return clearInterval(t);n=(n+1)%roteiro.length;const[k,p]=roteiro[n];atual=k;troca(p);centro(k)},2600)}
 // vídeos só tocam na tela; clique pausa
-const vs=document.querySelectorAll('video');
+const vs=document.querySelectorAll('video:not(#gravado)');
 if('IntersectionObserver'in window&&!calmo){const io=new IntersectionObserver(l=>l.forEach(x=>{const v=x.target;if(x.isIntersecting&&!v.dataset.pare)v.play().catch(()=>{});else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))}else vs.forEach(v=>v.controls=true);
 vs.forEach(v=>v.addEventListener('click',()=>{if(v.controls)return;if(v.paused){delete v.dataset.pare;v.play()}else{v.dataset.pare=1;v.pause()}}));
-// sons: um toque toca, a onda acende enquanto dura
-let som=null;const guarda={};
-document.querySelectorAll('.sons button').forEach(b=>b.onclick=()=>{
- let k=b.dataset.s;if(k==='page')k+=1+Math.floor(Math.random()*3);
- if(som){som.pause();som.fim()}
- const a=guarda[k]||(guarda[k]=new Audio(A+'a/s_'+k+'.mp3')),is=b.querySelectorAll('.onda i');let r;
- const anda=()=>{const p=a.duration?a.currentTime/a.duration:0;is.forEach((x,j)=>x.classList.toggle('v',j/is.length<=p));r=requestAnimationFrame(anda)};
- a.fim=()=>{cancelAnimationFrame(r);b.classList.remove('toca');is.forEach(x=>x.classList.remove('v'))};a.onended=a.fim;
- som=a;a.currentTime=0;b.classList.add('toca');a.play().then(anda).catch(a.fim)});
+// sons: o botão leva o vídeo gravado até aquele momento; a onda acende enquanto dura
+const gr=$('gravado'),bs=[...document.querySelectorAll('.sons button')];let ate=0;
+const luz=()=>{const t=gr.currentTime;bs.forEach(b=>{const a=+b.dataset.a,f=+b.dataset.b,on=!gr.paused&&t>=a&&t<f;b.classList.toggle('toca',on);b.querySelectorAll('.onda i').forEach((x,j)=>x.classList.toggle('v',on&&j/24<=(t-a-.3)/Math.min(1.2,f-a-.3)))});
+ if(ate&&t>=ate){ate=0;gr.pause()}if(!gr.paused)requestAnimationFrame(luz)};
+gr.addEventListener('play',()=>requestAnimationFrame(luz));gr.addEventListener('pause',luz);
+bs.forEach(b=>b.onclick=()=>{ate=0;gr.muted=false;const vai=()=>{gr.currentTime=+b.dataset.a;ate=+b.dataset.b;gr.play().catch(()=>{})};if(gr.readyState)vai();else{gr.addEventListener('loadedmetadata',vai,{once:true});gr.load()}});
 $('lingua').onchange=async e=>{const l=e.target.value,u=(A||'./')+(l==='en'?'':l+'/');
  if(/github\.io$|^localhost$/.test(location.hostname)){location.href=u+location.hash;return}
  // prévia fora do site: troca a página sem mudar de endereço

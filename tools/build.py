@@ -63,7 +63,7 @@ def pagina(i):
 <h2>{t['sh']}</h2><ul class="simb">{''.join(f'<li><code>{html.escape(a+c)}</code><span>{b}</span></li>' for a,b,c in simb)}</ul><p class="mut">{t['sp']}</p></div></section>
 <section class="rocha" id="versions"><div class="w"><h2>{t['vh']}</h2><p>{t['vp']}</p><div class="tabs">{tab}</div><p class="leg"><span class="s s1">✔︎</span>{t['va']}<span class="s s2">–</span>{t['vc']}</p><p class="mut">{t['lf']} {t['ig']} {t['vd']}</p></div></section>
 <section class="fundo" id="community"><div class="w"><h2>{t['ct']}</h2><p>{t['cx']}</p><div class="acoes"><a class="bt" href="{PAT}">{t['give']}</a><span class="bt d">{t['ds']}</span><a class="bt b" href="https://the-steel-soul.github.io/{'' if i==0 else l+'/'}">{t['am']}</a></div></div></section></main>
-<footer><div class="w"><p class="br">{BR}<span>{t['br']}, The Steel Soul</span></p><small>{t['insp']}</small><small>{t['legal']}</small></div></footer>
+<footer><div class="w"><p class="br">{BR}<span>{t['br']}, The Steel Soul</span></p><small>{t['legal']}</small></div></footer>
 <script>const H={json.dumps(H,ensure_ascii=False)},A={json.dumps(A)},LG={json.dumps(l)};
 {JS}</script></body></html>'''
 for i,l in enumerate(L):

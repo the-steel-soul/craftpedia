@@ -54,7 +54,7 @@ def pagina(i):
 <div class="hud" id="hud" aria-live="polite"></div>
 <div class="barra" role="group" aria-label="{html.escape(t['o_wood'])}, {html.escape(t['o_iron'])}"><button data-p="w" aria-pressed="true" aria-label="{html.escape(t['o_wood'])}"><img src="{A}a/i_wood.png" alt=""></button><button data-p="i" aria-pressed="false" aria-label="{html.escape(t['o_iron'])}"><img src="{A}a/i_iron.png" alt=""></button></div></div>
 <div class="w titulo"><h1>Craftpedia</h1><p>{t['hero']}</p>{acoes}<small>{t['hint']}</small></div></section>
-<section class="terra" id="look"><div class="w"><div class="lado"><div class="filme"><video src="{A}a/quebra.mp4" poster="{A}a/quebra.jpg" width="960" height="720" muted loop playsinline preload="none"></video></div><div><h2>{t['lh']}</h2><p>{t['lp']}</p><p class="mut">{t['lq']}</p></div></div>
+<section class="terra" id="look"><div class="w"><div class="lado"><div class="filme"><video src="{A}a/quebra.mp4" poster="{A}a/quebra.jpg" width="960" height="720" muted loop playsinline preload="none"></video></div><div><h2>{t['lh']}</h2><p>{t['lp']}</p></div></div>
 <div class="fotos">{hud('vaca',t['l1'])}{hud('broto',t['l2'])}{hud('comp',t['l3'])}{hud('bib',t['l4'])}</div></div></section>
 <section class="pedra" id="craft"><div class="w"><div class="lado inv"><div><h2>{t['ch']}</h2><p>{t['cp']}</p></div><div class="filme"><video src="{A}a/busca.mp4" poster="{A}a/busca.jpg" width="840" height="720" muted loop playsinline preload="none"></video></div></div>
 <div class="lado"><div class="filme"><video src="{A}a/arvore.mp4" poster="{A}a/arvore.jpg" width="840" height="720" muted loop playsinline preload="none"></video></div><div><h2>{t['th']}</h2><p>{t['tp']}</p></div></div></div></section>

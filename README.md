@@ -1,2 +1,13 @@
-# craftpedia
-Website of the Minecraft mod Craftpedia. Made by a Brazilian.
+# Craftpedia website
+
+Public website of the Minecraft mod **Craftpedia**: the look-at box, recipes, recipe tree, potions, drops, ores, villagers and chests, in English, Português, Español, 中文, Deutsch, Français, 日本語 and हिन्दी.
+
+- Website: https://the-steel-soul.github.io/craftpedia/
+- Mod on CurseForge: https://www.curseforge.com/minecraft/mc-mods/craftpedia
+- Support the creator: https://www.patreon.com/the_steel_soul
+
+This repository holds only the website files. The source code of the mod is not here.
+
+Made by a Brazilian, The Steel Soul. All rights reserved. The Jersey 10 font is under the SIL Open Font License 1.1.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.

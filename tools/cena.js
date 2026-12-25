@@ -19,6 +19,15 @@ if(!calmo){const t=setInterval(()=>{if(mexeu)return clearInterval(t);n=(n+1)%rot
 const vs=document.querySelectorAll('video');
 if('IntersectionObserver'in window&&!calmo){const io=new IntersectionObserver(l=>l.forEach(x=>{const v=x.target;if(x.isIntersecting&&!v.dataset.pare)v.play().catch(()=>{});else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))}else vs.forEach(v=>v.controls=true);
 vs.forEach(v=>v.addEventListener('click',()=>{if(v.controls)return;if(v.paused){delete v.dataset.pare;v.play()}else{v.dataset.pare=1;v.pause()}}));
+// sons: um toque toca, a onda acende enquanto dura
+let som=null;const guarda={};
+document.querySelectorAll('.sons button').forEach(b=>b.onclick=()=>{
+ let k=b.dataset.s;if(k==='page')k+=1+Math.floor(Math.random()*3);
+ if(som){som.pause();som.fim()}
+ const a=guarda[k]||(guarda[k]=new Audio(A+'a/s_'+k+'.mp3')),is=b.querySelectorAll('.onda i');let r;
+ const anda=()=>{const p=a.duration?a.currentTime/a.duration:0;is.forEach((x,j)=>x.classList.toggle('v',j/is.length<=p));r=requestAnimationFrame(anda)};
+ a.fim=()=>{cancelAnimationFrame(r);b.classList.remove('toca');is.forEach(x=>x.classList.remove('v'))};a.onended=a.fim;
+ som=a;a.currentTime=0;b.classList.add('toca');a.play().then(anda).catch(a.fim)});
 $('lingua').onchange=async e=>{const l=e.target.value,u=(A||'./')+(l==='en'?'':l+'/');
  if(/github\.io$|^localhost$/.test(location.hostname)){location.href=u+location.hash;return}
  // prévia fora do site: troca a página sem mudar de endereço

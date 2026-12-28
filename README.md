@@ -23,3 +23,5 @@ Keep `<script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
 ## Editing
 
 Do not edit the HTML by hand. Change the texts in `tools/textos.py`, the versions table in `tools/versoes.json` or the page in `tools/build.py`, then run `python3 tools/build.py`.
+
+When CurseForge approves the mod, set `APROVADO=True` in `tools/textos.py` and build again. It removes the review note.

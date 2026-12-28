@@ -1,6 +1,6 @@
 import json,os,html,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-from textos import T,L,NOME,TAG
+from textos import T,L,NOME,TAG,APROVADO
 OUT=sys.argv[1] if len(sys.argv)>1 else '..'
 SITE='https://the-steel-soul.github.io/craftpedia/'
 CF='https://www.curseforge.com/minecraft/mc-mods/craftpedia';PAT='https://www.patreon.com/the_steel_soul'
@@ -35,6 +35,7 @@ def pagina(i):
     P=[('grass',0,64,100,36),('cow',14.6,30,14.4,24),('comp',32,37,9,17),('wheat',38,39,23.5,20),('lib',56.5,24,6.5,15),('diamond',63.7,24.5,8.8,13),('moss',71.4,36,6.5,14),('sprout',45.7,44,8.3,15)]
     pts=''.join(f'<button class="pt" data-k="{k}" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" aria-label="{html.escape(H[k]["n"])}"></button>' for k,x,y,w,h in P)
     acoes=f'<div class="acoes"><a class="bt" href="{CF}">{t["get"]}</a><a class="bt b" href="{PAT}">{t["give"]}</a></div>'
+    if not APROVADO: acoes+=f'<small>{t["rv"]}</small>'
     hud=lambda f,c:f'<figure><img src="{A}a/hud_{f}.jpg" width="760" height="440" alt="{html.escape(c)}" loading="lazy"><figcaption>{c}</figcaption></figure>'
     simb=list(zip('@#$%^&',t['s'].split('|'),['create','logs','fire','redstone','red','diamond_']))
     teclas=[('R','k1'),('U','k2'),('A','k3'),('Ctrl+F','k4'),('Ctrl+O','k5')]

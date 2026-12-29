@@ -56,7 +56,8 @@ k1=['Recipe: how to make it','Receita: como fazer','Receta: cómo se hace','配�
 k2=['Uses: what it is good for','Usos: para que serve','Usos: para qué sirve','用途：能做什么','Verwendung: wofür es gut ist','Utilisations : à quoi ça sert','用途：何に使えるか','उपयोग: किस काम का है'],
 k3=['Save it in your tabs','Salva nas suas abas','Lo guarda en tus pestañas','收藏到你的标签页','In deinen Reitern speichern','L’enregistre dans vos onglets','タブに保存','अपने टैब में सहेजें'],
 k4=['Jump to the search','Vai para a busca','Ir a la búsqueda','跳到搜索栏','Zur Suche springen','Aller à la recherche','検索へ移動','खोज पर जाएँ'],
-k5=['Show or hide the lists','Mostra ou esconde as listas','Muestra u oculta las listas','显示或隐藏列表','Listen zeigen oder verbergen','Afficher ou masquer les listes','一覧の表示と非表示','सूचियाँ दिखाएँ या छिपाएँ'],
+ot=['Is another mod already showing an item list? Craftpedia waits behind the book button, at the bottom left, and opens on the left side.','Outro mod já mostra uma lista de itens? O Craftpedia espera no botão de livro, embaixo à esquerda, e abre do lado esquerdo.','¿Otro mod ya muestra una lista de objetos? Craftpedia espera en el botón de libro, abajo a la izquierda, y se abre en el lado izquierdo.','其他模组已经显示物品列表？Craftpedia 会收在左下角的书本按钮里，点开后显示在左侧。','Zeigt schon ein anderer Mod eine Gegenstandsliste? Craftpedia wartet unten links hinter dem Buchknopf und öffnet sich auf der linken Seite.','Un autre mod affiche déjà une liste d’objets ? Craftpedia attend derrière le bouton livre, en bas à gauche, et s’ouvre du côté gauche.','ほかのModがアイテム一覧を表示しているときは、左下の本のボタンに収まり、押すと左側に開きます。','क्या कोई दूसरा मॉड पहले से आइटम सूची दिखा रहा है? Craftpedia नीचे बाईं ओर किताब वाले बटन में रहता है और बाईं तरफ़ खुलता है।'],
+ k5=['Show or hide the lists','Mostra ou esconde as listas','Muestra u oculta las listas','显示或隐藏列表','Listen zeigen oder verbergen','Afficher ou masquer les listes','一覧の表示と非表示','सूचियाँ दिखाएँ या छिपाएँ'],
 sh=['Search by more than the name','Busque além do nome','Busca por algo más que el nombre','不只能按名称搜索','Suche nach mehr als dem Namen','Cherchez plus que le nom','名前以外でも検索','नाम के अलावा भी खोजें'],
 s=['mod|tag|description|creative tab|color|ID','mod|tag|descrição|aba do criativo|cor|ID','mod|etiqueta|descripción|pestaña creativa|color|ID','模组|标签|描述|创造模式标签页|颜色|ID','Mod|Tag|Beschreibung|Kreativ-Reiter|Farbe|ID','mod|tag|description|onglet créatif|couleur|ID','MOD|タグ|説明|クリエイティブタブ|色|ID','मॉड|टैग|विवरण|क्रिएटिव टैब|रंग|ID'],
 sp=['Or tick the boxes on the filter button and forget the symbols.','Ou marque as caixas no botão de filtro e esqueça os símbolos.','O marca las casillas en el botón de filtro y olvida los símbolos.','也可以在筛选按钮里勾选，不用记符号。','Oder hake die Kästchen am Filterknopf an und vergiss die Zeichen.','Ou cochez les cases du bouton filtre et oubliez les symboles.','フィルターボタンで選べば、記号を覚える必要はありません。','या फ़िल्टर बटन में खाने चुनें और चिह्न भूल जाएँ।'],
@@ -90,5 +91,6 @@ g_comp=['Compost','Composto','Compost','堆肥','Kompost','Compost','堆肥','�
 )
 import json,os
 _k=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'community.json')))
-for a,b in dict(br='made_by_a_brazilian',give='support_patreon',ct='community_title',cx='community_text',ds='discord_soon',am='all_mods').items(): T[a]=[_k[b][l] for l in L]
+for a,b in dict(br='made_by_a_brazilian',give='support_patreon',ct='community_title',cx='community_text',ds='discord_soon',am='all_mods',yt='youtube_button').items(): T[a]=[_k[b][l] for l in L]
 for k,v in T.items(): assert len(v)==8,k
+YT=_k['youtube_url']

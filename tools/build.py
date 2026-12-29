@@ -1,6 +1,6 @@
 import json,os,html,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-from textos import T,L,NOME,TAG,APROVADO
+from textos import T,L,NOME,TAG,APROVADO,YT
 OUT=sys.argv[1] if len(sys.argv)>1 else '..'
 SITE='https://the-steel-soul.github.io/craftpedia/'
 CF='https://www.curseforge.com/minecraft/mc-mods/craftpedia';PAT='https://www.patreon.com/the_steel_soul'
@@ -71,10 +71,10 @@ def pagina(i):
 <div class="lado"><div class="filme"><video src="{A}a/arvore.mp4" poster="{A}a/arvore.jpg" width="840" height="720" muted loop playsinline preload="none"></video></div><div><h2>{t['th']}</h2><p>{t['tp']}</p></div></div></div></section>
 <section class="ardosia" id="find"><div class="w"><h2>{t['fh']}</h2><p>{t['fp']}</p><div class="cinco">{fig(A,'minerios',t['f3'],t['f3p'])}{fig(A,'pocoes',t['f1'],t['f1p'])}{fig(A,'drops',t['f2'],t['f2p'])}{fig(A,'aldeoes',t['f4'],t['f4p'])}{fig(A,'bau',t['f5'],t['f5p'])}</div><p class="mut">{t['real']}</p></div></section>
 <section class="terra" id="sounds"><div class="w"><h2>{t['wh']}</h2><p>{t['wp']}</p><div class="ouvir"><div class="filme"><video id="gravado" src="{A}a/sons.mp4" poster="{A}a/sons.jpg" width="960" height="540" controls playsinline preload="none"></video></div><div class="sons">{''.join(f'<button type="button" data-a="{a}" data-b="{b}"><span class="onda" aria-hidden="true">{ONDA[k]}</span><b>{t["w_"+k]}</b></button>' for k,(a,b) in SONS.items())}</div></div>{'<p class="mut">'+t['wn']+'</p>' if AVISO_SOM else ''}</div></section>
-<section class="ardosia" id="keys"><div class="w"><h2>{t['kh']}</h2><ul class="teclas">{''.join(f'<li><kbd>{a}</kbd><span>{t[k]}</span></li>' for a,k in teclas)}</ul>
+<section class="ardosia" id="keys"><div class="w"><h2>{t['kh']}</h2><ul class="teclas">{''.join(f'<li><kbd>{a}</kbd><span>{t[k]}</span></li>' for a,k in teclas)}</ul><p class="mut">{t['ot']}</p>
 <h2>{t['sh']}</h2><ul class="simb">{''.join(f'<li><code>{html.escape(a+c)}</code><span>{b}</span></li>' for a,b,c in simb)}</ul><p class="mut">{t['sp']}</p></div></section>
 <section class="rocha" id="versions"><div class="w"><h2>{t['vh']}</h2><p>{t['vp']}</p><div class="tabs">{tab}</div><p class="leg"><span class="s s1">✔︎</span>{t['va']}<span class="s s2">–</span>{t['vc']}</p><p class="mut">{t['lf']} {t['ig']} {t['vd']}</p></div></section>
-<section class="fundo" id="community"><div class="w"><h2>{t['ct']}</h2><p>{t['cx']}</p><div class="acoes"><a class="bt" href="{PAT}">{t['give']}</a><span class="bt d">{t['ds']}</span><a class="bt b" href="https://the-steel-soul.github.io/{'' if i==0 else l+'/'}">{t['am']}</a></div></div></section></main>
+<section class="fundo" id="community"><div class="w"><h2>{t['ct']}</h2><p>{t['cx']}</p><div class="acoes"><a class="bt" href="{PAT}">{t['give']}</a><a class="bt b" href="{YT}">{t['yt']}</a><span class="bt d">{t['ds']}</span><a class="bt b" href="https://the-steel-soul.github.io/{'' if i==0 else l+'/'}">{t['am']}</a></div></div></section></main>
 <footer><div class="w"><p class="br">{BR}<span>{t['br']}, The Steel Soul</span></p><small>{t['legal']}</small></div></footer>
 <script>const H={json.dumps(H,ensure_ascii=False)},A={json.dumps(A)},LG={json.dumps(l)};
 {JS}</script></body></html>'''

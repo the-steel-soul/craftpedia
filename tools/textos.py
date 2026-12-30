@@ -1,5 +1,5 @@
 # ordem: en pt es zh de fr ja hi
-APROVADO=False # True quando o CurseForge aprovar: tira o aviso de análise
+APROVADO=True # True quando o CurseForge aprovar: tira o aviso de análise
 L=['en','pt','es','zh','de','fr','ja','hi']
 NOME=['English','Português','Español','中文','Deutsch','Français','日本語','हिन्दी']
 TAG=['en','pt-BR','es','zh-CN','de','fr','ja','hi']

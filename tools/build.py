@@ -37,6 +37,7 @@ def pagina(i):
     acoes=f'<div class="acoes"><a class="bt" href="{CF}">{t["get"]}</a><a class="bt b" href="{PAT}">{t["give"]}</a></div>'
     if not APROVADO: acoes+=f'<small>{t["rv"]}</small>'
     hud=lambda f,c:f'<figure><img src="{A}a/hud_{f}.jpg" width="760" height="440" alt="{html.escape(c)}" loading="lazy"><figcaption>{c}</figcaption></figure>'
+    foto=lambda f,c:f'<figure><img src="{A}a/p_{f}.jpg" width="480" height="480" alt="{html.escape(c)}" loading="lazy"><figcaption>{c}</figcaption></figure>'
     simb=list(zip('@#$%^&',t['s'].split('|'),['create','logs','fire','redstone','red','diamond_']))
     teclas=[('R','k1'),('U','k2'),('A','k3'),('Ctrl+F','k4'),('Ctrl+O','k5')]
     def cel(v,n):
@@ -68,8 +69,9 @@ def pagina(i):
 <section class="terra" id="look"><div class="w"><div class="lado"><div class="filme"><video src="{A}a/quebra.mp4" poster="{A}a/quebra.jpg" width="960" height="720" muted loop playsinline preload="none"></video></div><div><h2>{t['lh']}</h2><p>{t['lp']}</p></div></div>
 <div class="fotos">{hud('vaca',t['l1'])}{hud('broto',t['l2'])}{hud('comp',t['l3'])}{hud('bib',t['l4'])}</div></div></section>
 <section class="pedra" id="craft"><div class="w"><div class="lado inv"><div><h2>{t['ch']}</h2><p>{t['cp']}</p></div><div class="filme"><video src="{A}a/busca.mp4" poster="{A}a/busca.jpg" width="840" height="720" muted loop playsinline preload="none"></video></div></div>
-<div class="lado"><div class="filme"><video src="{A}a/arvore.mp4" poster="{A}a/arvore.jpg" width="840" height="720" muted loop playsinline preload="none"></video></div><div><h2>{t['th']}</h2><p>{t['tp']}</p></div></div></div></section>
-<section class="ardosia" id="find"><div class="w"><h2>{t['fh']}</h2><p>{t['fp']}</p><div class="cinco">{fig(A,'minerios',t['f3'],t['f3p'])}{fig(A,'pocoes',t['f1'],t['f1p'])}{fig(A,'drops',t['f2'],t['f2p'])}{fig(A,'aldeoes',t['f4'],t['f4p'])}{fig(A,'bau',t['f5'],t['f5p'])}</div><p class="mut">{t['real']}</p></div></section>
+<div class="lado"><div class="filme"><video src="{A}a/arvore.mp4" poster="{A}a/arvore.jpg" width="840" height="720" muted loop playsinline preload="none"></video></div><div><h2>{t['th']}</h2><p>{t['tp']}</p></div></div>
+<div class="lado inv"><div><h2>{t['qh']}</h2><p>{t['qp']}</p></div><div class="filme"><img src="{A}a/planta.jpg" width="840" height="720" alt="{html.escape(t['qh'])}" loading="lazy" style="width:100%;height:auto;display:block"></div></div></div></section>
+<section class="ardosia" id="find"><div class="w"><h2>{t['fh']}</h2><p>{t['fp']}</p><div class="cinco">{fig(A,'minerios',t['f3'],t['f3p'])}{fig(A,'pocoes',t['f1'],t['f1p'])}{fig(A,'drops',t['f2'],t['f2p'])}{fig(A,'aldeoes',t['f4'],t['f4p'])}{fig(A,'bau',t['f5'],t['f5p'])}</div><div class="fotos">{foto('fuel',t['x1'])}{foto('anvil',t['x2'])}{foto('world',t['x3'])}{foto('compost',t['x4'])}</div><p class="mut">{t['real']}</p></div></section>
 <section class="terra" id="sounds"><div class="w"><h2>{t['wh']}</h2><p>{t['wp']}</p><div class="ouvir"><div class="filme"><video id="gravado" src="{A}a/sons.mp4" poster="{A}a/sons.jpg" width="960" height="540" controls playsinline preload="none"></video></div><div class="sons">{''.join(f'<button type="button" data-a="{a}" data-b="{b}"><span class="onda" aria-hidden="true">{ONDA[k]}</span><b>{t["w_"+k]}</b></button>' for k,(a,b) in SONS.items())}</div></div>{'<p class="mut">'+t['wn']+'</p>' if AVISO_SOM else ''}</div></section>
 <section class="ardosia" id="keys"><div class="w"><h2>{t['kh']}</h2><ul class="teclas">{''.join(f'<li><kbd>{a}</kbd><span>{t[k]}</span></li>' for a,k in teclas)}</ul><p class="mut">{t['ot']}</p>
 <h2>{t['sh']}</h2><ul class="simb">{''.join(f'<li><code>{html.escape(a+c)}</code><span>{b}</span></li>' for a,b,c in simb)}</ul><p class="mut">{t['sp']}</p></div></section>
